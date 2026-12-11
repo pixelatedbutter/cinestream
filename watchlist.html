@@ -12,10 +12,10 @@
 <div class="page-sheet">
     <header class="site-header">
         <nav class="trinket-nav">
-            <a href="index.html" class="trinket-item"><span class="trinket-icon">🍎</span>Home</a>
-            <a href="watchlist.html" class="trinket-item active"><span class="trinket-icon">📺</span>Watchlist</a>
-            <a href="reviews.html" class="trinket-item"><span class="trinket-icon">💌</span>Review Log</a>
-            <button onclick="logout()" class="trinket-item"><span class="trinket-icon">🔑</span>Log Out</button>
+            <a href="index.html" class="trinket-item"><span class="trinket-icon"></span>Home</a>
+            <a href="watchlist.html" class="trinket-item active"><span class="trinket-icon"></span>Watchlist</a>
+            <a href="reviews.html" class="trinket-item"><span class="trinket-icon"></span>Review Log</a>
+            <button onclick="logout()" class="trinket-item"><span class="trinket-icon"></span>Log Out</button>
         </nav>
 
         <div class="rainbow-title">
@@ -28,7 +28,7 @@
     <h2 style="color: #4A7C9B; font-size: 26px; margin-bottom: 6px;">📺 My Watchlist Collection</h2>
     <p style="font-size: 14px; margin-bottom: 16px;">Search, add new shows, or switch your watching status anytime!</p>
 
-    <!-- Add Show Box with Status Picker -->
+    
     <div id="add" class="add-box">
         <h3 style="color: #D96B98;">➕ Stick a New Show on the List</h3>
         <div class="form-row">
@@ -49,7 +49,7 @@
         </div>
     </div>
 
-    <!-- Search & Filter -->
+    
     <div class="form-row" style="margin-bottom: 12px;">
         <input type="text" id="searchInput" class="input-box" style="flex: 2;" onkeyup="filterWatchlist()" placeholder="🔍 Search title or genre...">
         <select id="categoryFilter" class="input-box" onchange="filterWatchlist()">
