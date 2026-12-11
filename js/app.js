@@ -1,54 +1,51 @@
-
+// --- 1. Authentication Logic (Starts on login.html on every fresh visit) ---
 const loginForm = document.getElementById('login-form');
 if (loginForm) {
     loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const email = document.getElementById('email').value.trim();
+        const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
         const alertBox = document.getElementById('login-alert');
 
         if (email === "admin@cinestream.com" && password === "cinema123") {
-            if (alertBox) alertBox.style.display = "none";
-            localStorage.setItem('userLoggedIn', 'true');
+            sessionStorage.setItem('userLoggedIn', 'true');
             window.location.href = "index.html";
         } else {
-            const errorMsg = "Something went wrong! Wrong email or password — please try again.";
-            if (alertBox) {
-                alertBox.style.display = "block";
-                alertBox.textContent = errorMsg;
-            } else {
-                alert(errorMsg);
-            }
-            document.getElementById('password').value = '';
+            alertBox.style.display = "block";
+            alertBox.textContent = "Oops! Wrong email or password — try again!";
         }
     });
 }
 
 function checkAuth() {
-    const isLoggedIn = localStorage.getItem('userLoggedIn');
+    const isLoggedIn = sessionStorage.getItem('userLoggedIn');
     const currentPage = window.location.pathname.split("/").pop();
 
-    if (!isLoggedIn && currentPage !== "login.html" && currentPage !== "") {
+    if (!isLoggedIn && currentPage !== "login.html") {
         window.location.href = "login.html";
     }
 }
 
 function logout() {
-    if (confirm("Are you sure you want to log out?")) {
-        localStorage.removeItem('userLoggedIn');
-        window.location.href = "login.html";
-    }
+    sessionStorage.removeItem('userLoggedIn');
+    window.location.href = "login.html";
 }
 
 checkAuth();
 
-
+// --- 2. Gather Live Watchlist Data for Dashboard & Charts ---
 function getCombinedWatchlistStats() {
     const defaultStatuses = JSON.parse(localStorage.getItem('cineStreamDefaultStatuses')) || {};
     const savedShows = JSON.parse(localStorage.getItem('cineStreamShows')) || [];
 
+    // Matches the 6 built-in shows in watchlist.html
     const defaultItems = [
-        { id: 'default-4', format: 'Anime', status: defaultStatuses['default-4'] || 'Watching' }
+        { id: 'default-1', format: 'TV Series', status: defaultStatuses['default-1'] || 'Completed' },
+        { id: 'default-2', format: 'Movie', status: defaultStatuses['default-2'] || 'Up Next' },
+        { id: 'default-3', format: 'Movie', status: defaultStatuses['default-3'] || 'Completed' },
+        { id: 'default-4', format: 'Movie', status: defaultStatuses['default-4'] || 'Completed' },
+        { id: 'default-5', format: 'Movie', status: defaultStatuses['default-5'] || 'Completed' },
+        { id: 'default-6', format: 'Anime', status: defaultStatuses['default-6'] || 'Watching' }
     ];
 
     const allShows = [...defaultItems, ...savedShows];
@@ -57,124 +54,91 @@ function getCombinedWatchlistStats() {
     const statusCounts = { Watching: 0, Completed: 0, 'Up Next': 0 };
 
     allShows.forEach(item => {
-        const normalizedFormat = item.format === 'Movies' ? 'Movie' : item.format;
-        if (formatCounts[normalizedFormat] !== undefined) formatCounts[normalizedFormat]++;
+        if (formatCounts[item.format] !== undefined) formatCounts[item.format]++;
         if (statusCounts[item.status] !== undefined) statusCounts[item.status]++;
     });
 
     return { formatCounts, statusCounts, total: allShows.length };
 }
 
-
-let monthlyChartInstance = null;
-let genreChartInstance = null;
-
-function refreshDashboardAndCharts() {
+// --- 3. Initialize Charts & Load Saved Data on Page Load ---
+document.addEventListener("DOMContentLoaded", function () {
     const stats = getCombinedWatchlistStats();
 
-
+    // Update the "Watching Now" counter on index.html
     const statListItems = document.querySelectorAll('.mini-stat-list li');
     if (statListItems.length > 0) {
         statListItems[0].innerHTML = `🍿 <b>Watching Now:</b> ${stats.statusCounts.Watching} Series/Movies`;
     }
 
-  
+    // Chart 1: Shows by Format (Bar Chart)
     const monthlyCtx = document.getElementById('monthlyChart');
     if (monthlyCtx) {
-        const formatData = [
-            stats.formatCounts['Anime'],
-            stats.formatCounts['TV Series'],
-            stats.formatCounts['Movie']
-        ];
-
-        if (monthlyChartInstance) {
-            monthlyChartInstance.data.datasets[0].data = formatData;
-            monthlyChartInstance.update();
-        } else {
-            monthlyChartInstance = new Chart(monthlyCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Anime', 'TV Series', 'Movies'],
-                    datasets: [{
-                        label: 'Number of Shows',
-                        data: formatData,
-                        backgroundColor: ['#EF8DB3', '#B4DAE8', '#FCEEA8'],
-                        borderRadius: 10
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { color: '#4A3F55', font: { weight: 'bold' } }, grid: { display: false } },
-                        y: { beginAtZero: true, ticks: { stepSize: 1, color: '#7D7089' }, grid: { color: '#F1EBF4' } }
-                    }
+        new Chart(monthlyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Anime', 'TV Series', 'Movies'],
+                datasets: [{
+                    label: 'Number of Shows',
+                    data: [
+                        stats.formatCounts['Anime'],
+                        stats.formatCounts['TV Series'],
+                        stats.formatCounts['Movie']
+                    ],
+                    backgroundColor: ['#EF8DB3', '#B4DAE8', '#FCEEA8'],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: '#4A3F55', font: { weight: 'bold' } }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { stepSize: 1, color: '#7D7089' }, grid: { color: '#F1EBF4' } }
                 }
-            });
-        }
+            }
+        });
     }
 
-  
+    // Chart 2: Watchlist Progress Breakdown (Doughnut Chart)
     const genreCtx = document.getElementById('genreChart');
     if (genreCtx) {
-        const statusData = [
-            stats.statusCounts['Completed'],
-            stats.statusCounts['Watching'],
-            stats.statusCounts['Up Next']
-        ];
-
-        if (genreChartInstance) {
-            genreChartInstance.data.datasets[0].data = statusData;
-            genreChartInstance.update();
-        } else {
-            genreChartInstance = new Chart(genreCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Completed', 'Watching', 'Up Next'],
-                    datasets: [{
-                        data: statusData,
-                        backgroundColor: ['#BEE076', '#EF8DB3', '#B1E4E3'],
-                        borderColor: '#FFFFFF',
-                        borderWidth: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            labels: { color: '#4A3F55', font: { weight: 'bold' }, usePointStyle: true },
-                            position: 'bottom'
-                        }
+        new Chart(genreCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Watching', 'Up Next'],
+                datasets: [{
+                    data: [
+                        stats.statusCounts['Completed'],
+                        stats.statusCounts['Watching'],
+                        stats.statusCounts['Up Next']
+                    ],
+                    backgroundColor: ['#BEE076', '#EF8DB3', '#B1E4E3'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#4A3F55', font: { weight: 'bold' }, usePointStyle: true },
+                        position: 'bottom'
                     }
                 }
-            });
-        }
+            }
+        });
     }
-}
 
-document.addEventListener("DOMContentLoaded", function () {
-    refreshDashboardAndCharts();
+    // Load saved watchlist items, statuses, and review notes
     loadSavedShows();
     loadDefaultStatuses();
-
-    const savedReviews = JSON.parse(localStorage.getItem('cineStreamReviews')) || [];
-    savedReviews.forEach(review => renderReviewRow(review));
+    loadSavedReviews();
 });
 
-
-window.addEventListener('storage', function (e) {
-    if (e.key === 'cineStreamShows' || e.key === 'cineStreamDefaultStatuses') {
-        refreshDashboardAndCharts();
-    }
-});
-
-window.addEventListener('pageshow', function () {
-    refreshDashboardAndCharts();
-});
-
-
+// --- 4. Watchlist Filter, Quick Add & Status Persistence ---
 function filterWatchlist() {
     const searchInput = document.getElementById('searchInput').value.toLowerCase();
     const categoryFilter = document.getElementById('categoryFilter').value.toLowerCase();
@@ -190,6 +154,16 @@ function filterWatchlist() {
 
         row.style.display = (matchesSearch && matchesCategory) ? '' : 'none';
     });
+}
+
+function getFormatBadgeClass(format) {
+    if (format === 'TV Series') {
+        return 'badge-blue';
+    } else if (format === 'Movie') {
+        return 'badge-yellow';
+    } else {
+        return 'badge-lilac';
+    }
 }
 
 function getStatusStyles(status) {
@@ -241,8 +215,6 @@ function changeRowStatus(selectElement) {
         defaultStatuses[rowId] = newStatus;
         localStorage.setItem('cineStreamDefaultStatuses', JSON.stringify(defaultStatuses));
     }
-
-    refreshDashboardAndCharts();
 }
 
 function renderShowRow(show, index) {
@@ -251,12 +223,13 @@ function renderShowRow(show, index) {
 
     const status = show.status || 'Watching';
     const styleInfo = getStatusStyles(status);
+    const badgeClass = getFormatBadgeClass(show.format);
 
     const newRow = document.createElement('tr');
     newRow.setAttribute('data-custom-index', index);
     newRow.innerHTML = `
         <td><b>${show.title}</b></td>
-        <td><span class="badge badge-lilac">${show.format}</span></td>
+        <td><span class="badge ${badgeClass}">${show.format}</span></td>
         <td>${show.genre}</td>
         <td style="min-width: 120px;">
             <div class="progress-bg"><div class="progress-fill" style="width: ${styleInfo.barWidth}; background-color: ${styleInfo.barColor};"></div></div>
@@ -292,7 +265,6 @@ function addShowRow() {
     localStorage.setItem('cineStreamShows', JSON.stringify(savedShows));
 
     renderShowRow(newShow, savedShows.length - 1);
-    refreshDashboardAndCharts();
 
     document.getElementById('newTitle').value = '';
     document.getElementById('newGenre').value = '';
@@ -317,7 +289,7 @@ function loadDefaultStatuses() {
     });
 }
 
-
+// --- 5. Review Log Add & Persistent Storage ---
 function renderReviewRow(review) {
     const tbody = document.querySelector('#reviewsTable tbody');
     if (!tbody) return;
@@ -345,15 +317,21 @@ function addReviewRow() {
 
     const newReview = { title, date, rating, note };
 
-
     renderReviewRow(newReview);
 
     const savedReviews = JSON.parse(localStorage.getItem('cineStreamReviews')) || [];
     savedReviews.push(newReview);
     localStorage.setItem('cineStreamReviews', JSON.stringify(savedReviews));
 
-  
     document.getElementById('revTitle').value = '';
     document.getElementById('revDate').value = '';
     document.getElementById('revNote').value = '';
+}
+
+function loadSavedReviews() {
+    const tbody = document.querySelector('#reviewsTable tbody');
+    if (!tbody) return;
+
+    const savedReviews = JSON.parse(localStorage.getItem('cineStreamReviews')) || [];
+    savedReviews.forEach(review => renderReviewRow(review));
 }
