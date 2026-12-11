@@ -1,21 +1,4 @@
-const loginForm = document.getElementById('login-form');
-if (loginForm) {
-    loginForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
-        const alertBox = document.getElementById('login-alert');
-
-        if (email === "admin@cinestream.com" && password === "cinema123") {
-            sessionStorage.setItem('userLoggedIn', 'true');
-            window.location.href = "index.html";
-        } else {
-            alertBox.style.display = "block";
-            alertBox.textContent = "Oops! Wrong email or password — try again!";
-        }
-    });
-}
-
+// --- 1. Authentication Logic (Starts on login.html on every fresh visit) ---
 function checkAuth() {
     const isLoggedIn = sessionStorage.getItem('userLoggedIn');
     const currentPage = window.location.pathname.split("/").pop();
@@ -25,11 +8,40 @@ function checkAuth() {
     }
 }
 
-function logout() {
-    sessionStorage.removeItem('userLoggedIn');
-    window.location.href = "login.html";
-}
+checkAuth();
 
+document.addEventListener("DOMContentLoaded", function () {
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const alertBox = document.getElementById('login-alert');
+
+            if (email === "admin@cinestream.com" && password === "cinema123") {
+                sessionStorage.setItem('userLoggedIn', 'true');
+                window.location.href = "index.html";
+            } else {
+                const errorMsg = "Oops! Wrong email or password — try again!";
+                if (alertBox) {
+                    alertBox.style.setProperty('display', 'block', 'important');
+                    alertBox.textContent = errorMsg;
+                } else {
+                    alert(errorMsg);
+                }
+            }
+        });
+    }
+});
+
+function logout() {
+    const confirmLogout = confirm("Are you sure you want to log out of your CineStream scrapbook? 🔑");
+    if (confirmLogout) {
+        sessionStorage.removeItem('userLoggedIn');
+        window.location.href = "login.html";
+    }
+}
 checkAuth();
 
 
