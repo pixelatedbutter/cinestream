@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Watchlist</title>
+    <title>Watchlist | CineStream Scrapbook</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,24 +11,24 @@
 
 <div class="page-sheet">
     <header class="site-header">
+        <nav class="trinket-nav">
+            <a href="index.html" class="trinket-item"><span class="trinket-icon">🍎</span>Home</a>
+            <a href="watchlist.html" class="trinket-item active"><span class="trinket-icon">📺</span>Watchlist</a>
+            <a href="reviews.html" class="trinket-item"><span class="trinket-icon">💌</span>Review Log</a>
+            <button onclick="logout()" class="trinket-item"><span class="trinket-icon">🔑</span>Log Out</button>
+        </nav>
+
         <div class="rainbow-title">
             <span style="color:#EF8DB3;">C</span><span style="color:#CEB2D6;">I</span><span style="color:#B4DAE8;">N</span><span style="color:#BEE076;">E</span><span style="color:#FCEEA8;">S</span><span style="color:#EF8DB3;">T</span><span style="color:#B1E4E3;">R</span><span style="color:#CEB2D6;">E</span><span style="color:#BEE076;">A</span><span style="color:#EF8DB3;">M</span>
         </div>
-
-        <nav class="trinket-nav">
-            <a href="index.html" class="trinket-item"><span class="trinket-icon"></span>Home</a>
-            <a href="watchlist.html" class="trinket-item active"><span class="trinket-icon"></span>Watchlist</a>
-            <a href="reviews.html" class="trinket-item"><span class="trinket-icon"></span>Review Log</a>
-            <button onclick="logout()" class="trinket-item"><span class="trinket-icon"></span>Log Out</button>
-        </nav>
 
         <div class="divider-train">🚃🚋🚃🚋🚃🚋🚃🚋🚃🚋🚃</div>
     </header>
 
     <h2 style="color: #4A7C9B; font-size: 26px; margin-bottom: 6px;">📺 My Watchlist Collection</h2>
-    <p style="font-size: 14px; margin-bottom: 16px;">Add new shows or switch your watching status anytime!</p>
+    <p style="font-size: 14px; margin-bottom: 16px;">Search, add new shows, or switch your watching status anytime!</p>
 
-
+    <!-- Add Show Box with Status Picker -->
     <div id="add" class="add-box">
         <h3 style="color: #D96B98;">➕ Stick a New Show on the List</h3>
         <div class="form-row">
@@ -49,7 +49,7 @@
         </div>
     </div>
 
-   
+    <!-- Search & Filter -->
     <div class="form-row" style="margin-bottom: 12px;">
         <input type="text" id="searchInput" class="input-box" style="flex: 2;" onkeyup="filterWatchlist()" placeholder="🔍 Search title or genre...">
         <select id="categoryFilter" class="input-box" onchange="filterWatchlist()">
@@ -73,7 +73,92 @@
                 </tr>
             </thead>
             <tbody>
+                <tr data-id="default-1">
+                    <td><b>dead end job</b></td>
+                    <td><span class="badge badge-blue">TV Series</span></td>
+                    <td>horror, mystery</td>
+                    <td style="min-width: 120px;">
+                        <div class="progress-bg"><div class="progress-fill" style="width: 100%; background-color: #BEE076;"></div></div>
+                        <small class="progress-label">Completed!</small>
+                    </td>
+                    <td><b>⭐ 8</b></td>
+                    <td>
+                        <select class="status-select status-completed" onchange="changeRowStatus(this)">
+                            <option value="Watching">Watching</option>
+                            <option value="Completed" selected>Completed</option>
+                            <option value="Up Next">Up Next</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr data-id="default-2">
+                    <td><b>Wildwood</b></td>
+                    <td><span class="badge badge-yellow">Movie</span></td>
+                    <td>dark fantasy</td>
+                    <td style="min-width: 120px;">
+                        <div class="progress-bg"><div class="progress-fill" style="width: 0%; background-color: #B1E4E3;"></div></div>
+                        <small class="progress-label">Not started</small>
+                    </td>
+                    <td><b>⭐ 9</b></td>
+                    <td>
+                        <select class="status-select status-upnext" onchange="changeRowStatus(this)">
+                            <option value="Watching">Watching</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Up Next" selected>Up Next</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr data-id="default-3">
+                    <td><b>Mamma Mia!</b></td>
+                    <td><span class="badge badge-yellow">Movie</span></td>
+                    <td>musical, romantic comedy</td>
+                    <td style="min-width: 120px;">
+                        <div class="progress-bg"><div class="progress-fill" style="width: 100%; background-color: #BEE076;"></div></div>
+                        <small class="progress-label">Completed!</small>
+                    </td>
+                    <td><b>⭐ 10</b></td>
+                    <td>
+                        <select class="status-select status-completed" onchange="changeRowStatus(this)">
+                            <option value="Watching">Watching</option>
+                            <option value="Completed" selected>Completed</option>
+                            <option value="Up Next">Up Next</option>
+                        </select>
+                    </td>
+                </tr>
                 <tr data-id="default-4">
+                    <td><b>La La Land</b></td>
+                    <td><span class="badge badge-yellow">Movie</span></td>
+                    <td>musical romance</td>
+                    <td style="min-width: 120px;">
+                        <div class="progress-bg"><div class="progress-fill" style="width: 100%; background-color: #BEE076;"></div></div>
+                        <small class="progress-label">Completed!</small>
+                    </td>
+                    <td><b>⭐ 10</b></td>
+                    <td>
+                        <select class="status-select status-completed" onchange="changeRowStatus(this)">
+                            <option value="Watching">Watching</option>
+                            <option value="Completed" selected>Completed</option>
+                            <option value="Up Next">Up Next</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr data-id="default-5">
+                    <td><b>Wild Child</b></td>
+                    <td><span class="badge badge-yellow">Movie</span></td>
+                    <td>coming of age</td>
+                    <td style="min-width: 120px;">
+                        <div class="progress-bg"><div class="progress-fill" style="width: 100%; background-color: #BEE076;"></div></div>
+                        <small class="progress-label">Completed!</small>
+                    </td>
+                    <td><b>⭐ 10</b></td>
+                    <td>
+                        <select class="status-select status-completed" onchange="changeRowStatus(this)">
+                            <option value="Watching">Watching</option>
+                            <option value="Completed" selected>Completed</option>
+                            <option value="Up Next">Up Next</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr data-id="default-6">
                     <td><b>Jujutsu Kaisen</b></td>
                     <td><span class="badge badge-lilac">Anime</span></td>
                     <td>Supernatural</td>
@@ -94,8 +179,8 @@
         </table>
     </div>
 
-   <footer class="sheet-footer">
-        &copy; CineStream 🌸
+    <footer class="sheet-footer">
+        <b>IMS566 Project | CineStream Watchlist Scrapbook 🌸</b>
     </footer>
 </div>
 
