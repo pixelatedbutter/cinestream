@@ -1,4 +1,3 @@
-// --- 1. Authentication Logic (Starts on login.html on every fresh visit) ---
 const loginForm = document.getElementById('login-form');
 if (loginForm) {
     loginForm.addEventListener('submit', function (e) {
@@ -33,12 +32,12 @@ function logout() {
 
 checkAuth();
 
-// --- 2. Gather Live Watchlist Data for Dashboard & Charts ---
+
 function getCombinedWatchlistStats() {
     const defaultStatuses = JSON.parse(localStorage.getItem('cineStreamDefaultStatuses')) || {};
     const savedShows = JSON.parse(localStorage.getItem('cineStreamShows')) || [];
 
-    // Matches the 6 built-in shows in watchlist.html
+   
     const defaultItems = [
         { id: 'default-1', format: 'TV Series', status: defaultStatuses['default-1'] || 'Completed' },
         { id: 'default-2', format: 'Movie', status: defaultStatuses['default-2'] || 'Up Next' },
@@ -61,17 +60,17 @@ function getCombinedWatchlistStats() {
     return { formatCounts, statusCounts, total: allShows.length };
 }
 
-// --- 3. Initialize Charts & Load Saved Data on Page Load ---
+
 document.addEventListener("DOMContentLoaded", function () {
     const stats = getCombinedWatchlistStats();
 
-    // Update the "Watching Now" counter on index.html
+   
     const statListItems = document.querySelectorAll('.mini-stat-list li');
     if (statListItems.length > 0) {
         statListItems[0].innerHTML = `🍿 <b>Watching Now:</b> ${stats.statusCounts.Watching} Series/Movies`;
     }
 
-    // Chart 1: Shows by Format (Bar Chart)
+  
     const monthlyCtx = document.getElementById('monthlyChart');
     if (monthlyCtx) {
         new Chart(monthlyCtx, {
@@ -101,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Chart 2: Watchlist Progress Breakdown (Doughnut Chart)
+    
     const genreCtx = document.getElementById('genreChart');
     if (genreCtx) {
         new Chart(genreCtx, {
@@ -132,13 +131,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Load saved watchlist items, statuses, and review notes
+    
     loadSavedShows();
     loadDefaultStatuses();
     loadSavedReviews();
 });
 
-// --- 4. Watchlist Filter, Quick Add & Status Persistence ---
+
 function filterWatchlist() {
     const searchInput = document.getElementById('searchInput').value.toLowerCase();
     const categoryFilter = document.getElementById('categoryFilter').value.toLowerCase();
@@ -289,7 +288,7 @@ function loadDefaultStatuses() {
     });
 }
 
-// --- 5. Review Log Add & Persistent Storage ---
+
 function renderReviewRow(review) {
     const tbody = document.querySelector('#reviewsTable tbody');
     if (!tbody) return;
