@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: #4A3F55;
+    background-color: #FFFFFF;
+    background-image:
+        linear-gradient(90deg, rgba(180, 218, 232, 0.55) 50%, transparent 50%),
+        linear-gradient(rgba(180, 218, 232, 0.55) 50%, transparent 50%);
+    background-size: 42px 42px;
+    padding: 25px 15px;
+    min-height: 100vh;
+}
+
+body.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+h1, h2, h3 {
+    font-family: 'Fredoka', sans-serif;
+}
+
+
+.page-sheet {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    background-image:
+        linear-gradient(90deg, rgba(206, 178, 214, 0.08) 50%, transparent 50%),
+        linear-gradient(rgba(206, 178, 214, 0.08) 50%, transparent 50%);
+    background-size: 24px 24px;
+    border: 7px dotted #EF8DB3;
+    border-radius: 26px;
+    box-shadow: 0 0 0 10px #FFFFFF, 0 12px 30px rgba(74, 63, 85, 0.15);
+    padding: 30px 28px;
+}
+
+.scrapbook-login-sheet {
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    padding: 35px 30px;
+}
+
+
+.site-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.rainbow-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 46px;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 0px #4A3F55;
+    line-height: 1.1;
+}
+
+.login-title {
+    font-size: 38px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+
+.trinket-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 18px 0 10px;
+}
+
+.trinket-item {
+    text-decoration: none;
+    text-align: center;
+    color: #D96B98;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 14px;
+    transition: transform 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+}
+
+.trinket-item:hover,
+.trinket-item.active {
+    transform: translateY(-4px) scale(1.06);
+    background-color: #FCEEA8;
+}
+
+.trinket-icon {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 3px;
+}
+
+
+.divider-train {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin: 14px 0 22px;
+    user-select: none;
+}
+
+
+.scrapbook-columns {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+
+.left-welcome-box {
+    flex: 1;
+    min-width: 240px;
+    background-color: #B4DAE8;
+    border-radius: 18px;
+    padding: 20px;
+    border: 2px dashed #FFFFFF;
+    box-shadow: 0 4px 0 #CEB2D6;
+}
+
+.welcome-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.welcome-top h2 {
+    color: #D96B98;
+    font-size: 24px;
+    line-height: 1.15;
+    text-shadow: 1px 1px 0 #FFFFFF;
+}
+
+.ribbon-badge {
+    background-color: #EF8DB3;
+    color: white;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    transform: rotate(10deg);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.mini-stat-list {
+    list-style: none;
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.mini-stat-list li {
+    margin-bottom: 6px;
+}
+
+
+.right-feed-box {
+    flex: 1.4;
+    min-width: 260px;
+    padding: 8px 5px;
+}
+
+.right-feed-box h2 {
+    color: #4A7C9B;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.news-entry {
+    background-color: #FFFDF0;
+    border-left: 4px solid #EF8DB3;
+    padding: 10px 14px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.news-entry.green-entry {
+    background-color: #F6FBEA;
+    border-left-color: #BEE076;
+}
+
+.news-entry.pink-entry {
+    background-color: #FFF3F8;
+    border-left-color: #CEB2D6;
+}
+
+.news-date {
+    color: #D96B98;
+    font-weight: bold;
+}
+
+.news-entry a {
+    color: #4A7C9B;
+    font-weight: bold;
+}
+
+/* Charts Section */
+.charts-section {
+    background-color: #FFF3F8;
+    border: 2px dashed #EF8DB3;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.charts-section h2 {
+    text-align: center;
+    color: #D96B98;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.charts-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.chart-card {
+    flex: 1;
+    min-width: 260px;
+    background: #FFFFFF;
+    border: 2px solid #CEB2D6;
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.chart-card h3 {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.chart-box {
+    position: relative;
+    height: 220px;
+    width: 100%;
+}
+
+/* Forms & Inputs */
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.add-box {
+    background-color: #FFF3F8;
+    border: 2px dashed #EF8DB3;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.input-box {
+    width: 100%;
+    padding: 9px 12px;
+    border: 2px solid #B4DAE8;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: #4A3F55;
+    background: #FFFDF9;
+}
+
+.form-row .input-box {
+    width: auto;
+    flex: 1;
+    min-width: 130px;
+}
+
+.input-box:focus {
+    outline: none;
+    border-color: #EF8DB3;
+}
+
+.btn-pink {
+    background-color: #EF8DB3;
+    color: white;
+    border: 2px solid #4A3F55;
+    padding: 9px 18px;
+    border-radius: 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-pink.full-btn {
+    width: 100%;
+    padding: 11px;
+    font-size: 18px;
+    border-radius: 20px;
+    margin-top: 6px;
+    box-shadow: 0 3px 0 #4A3F55;
+}
+
+.btn-pink:hover {
+    background-color: #D96B98;
+}
+
+.error-msg {
+    background-color: #FFE3EC;
+    color: #C93B6B;
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    display: none;
+}
+
+.demo-note {
+    margin-top: 20px;
+    background-color: #FCEEA8;
+    border: 2px dashed #EF8DB3;
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+th {
+    background-color: #FCEEA8;
+    font-family: 'Fredoka', sans-serif;
+    padding: 11px;
+    text-align: left;
+    border-bottom: 2px dashed #EF8DB3;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid #F1EBF4;
+}
+
+tr:hover {
+    background-color: #FFF7FB;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-pink { background-color: #EF8DB3; color: white; }
+.badge-lilac { background-color: #CEB2D6; color: #4A3F55; }
+.badge-blue { background-color: #B4DAE8; color: #4A3F55; }
+.badge-yellow { background-color: #FCEEA8; color: #4A3F55; }
+.badge-green { background-color: #BEE076; color: #4A3F55; }
+.badge-jade { background-color: #B1E4E3; color: #4A3F55; }
+
+
+.progress-bg {
+    width: 100%;
+    height: 9px;
+    background-color: #F2ECF5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+
+.sheet-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #7D7089;
+    padding-top: 15px;
+    margin-top: 20px;
+    border-top: 2px dashed #CEB2D6;
+}
+
+
+.status-select {
+    padding: 5px 10px;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    border: 2px solid #4A3F55;
+    cursor: pointer;
+    outline: none;
+}
+
+.status-watching {
+    background-color: #EF8DB3;
+    color: #FFFFFF;
+}
+
+.status-completed {
+    background-color: #BEE076;
+    color: #4A3F55;
+}
+
+.status-upnext {
+    background-color: #B1E4E3;
+    color: #4A3F55;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-sheet">
+    <header class="site-header">
+        <div class="rainbow-title">
+            <span style="color:#EF8DB3;">C</span><span style="color:#CEB2D6;">I</span><span style="color:#B4DAE8;">N</span><span style="color:#BEE076;">E</span><span style="color:#FCEEA8;">S</span><span style="color:#EF8DB3;">T</span><span style="color:#B1E4E3;">R</span><span style="color:#CEB2D6;">E</span><span style="color:#BEE076;">A</span><span style="color:#EF8DB3;">M</span>
+        </div>
+
+        <nav class="trinket-nav">
+            <a href="index.html" class="trinket-item"><span class="trinket-icon"></span>Home</a>
+            <a href="watchlist.html" class="trinket-item active"><span class="trinket-icon"></span>Watchlist</a>
+            <a href="reviews.html" class="trinket-item"><span class="trinket-icon"></span>Review Log</a>
+            <button onclick="logout()" class="trinket-item"><span class="trinket-icon"></span>Log Out</button>
+        </nav>
+
+        <div class="divider-train">🚃🚋🚃🚋🚃🚋🚃🚋🚃🚋🚃</div>
+    </header>
+
+    <h2 style="color: #4A7C9B; font-size: 26px; margin-bottom: 6px;">📺 My Watchlist Collection</h2>
+    <p style="font-size: 14px; margin-bottom: 16px;">Add new shows or switch your watching status anytime!</p>
+
+
+    <div id="add" class="add-box">
+        <h3 style="color: #D96B98;">➕ Stick a New Show on the List</h3>
+        <div class="form-row">
+            <input type="text" id="newTitle" class="input-box" placeholder="Show Title">
+            <select id="newFormat" class="input-box">
+                <option value="Anime">Anime</option>
+                <option value="TV Series">TV Series</option>
+                <option value="Movie">Movie</option>
+            </select>
+            <input type="text" id="newGenre" class="input-box" placeholder="Genre">
+            <input type="text" id="newRating" class="input-box" placeholder="Rating (9.5)">
+            <select id="newStatus" class="input-box">
+                <option value="Watching">Watching</option>
+                <option value="Completed">Completed</option>
+                <option value="Up Next">Up Next</option>
+            </select>
+            <button class="btn-pink" onclick="addShowRow()">Stick It! ✨</button>
+        </div>
+    </div>
+
+   
+    <div class="form-row" style="margin-bottom: 12px;">
+        <input type="text" id="searchInput" class="input-box" style="flex: 2;" onkeyup="filterWatchlist()" placeholder="🔍 Search title or genre...">
+        <select id="categoryFilter" class="input-box" onchange="filterWatchlist()">
+            <option value="All">All Formats ✨</option>
+            <option value="Anime">Anime</option>
+            <option value="TV Series">TV Series</option>
+            <option value="Movie">Movie</option>
+        </select>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table id="watchlistTable">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Format</th>
+                    <th>Genre</th>
+                    <th>Progress</th>
+                    <th>Rating</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-id="default-4">
+                    <td><b>Jujutsu Kaisen</b></td>
+                    <td><span class="badge badge-lilac">Anime</span></td>
+                    <td>Supernatural</td>
+                    <td style="min-width: 120px;">
+                        <div class="progress-bg"><div class="progress-fill" style="width: 51%; background-color: #EF8DB3;"></div></div>
+                        <small class="progress-label">24 / 47 eps</small>
+                    </td>
+                    <td><b>⭐ 9.1</b></td>
+                    <td>
+                        <select class="status-select status-watching" onchange="changeRowStatus(this)">
+                            <option value="Watching" selected>Watching</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Up Next">Up Next</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+   <footer class="sheet-footer">
+        &copy; CineStream 🌸
+    </footer>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
